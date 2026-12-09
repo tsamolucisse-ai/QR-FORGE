@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QRForge - Create and Scan QR Codes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>QR<span>Forge</span></h1>
+    <p class="subtitle">Create, scan and read QR codes</p>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="generate">Generate</button>
+      <button class="tab" data-tab="scan">Scan / Upload</button>
+    </div>
+
+    <section id="generate" class="panel active">
+      <label for="type">What do you want to encode?</label>
+      <select id="type">
+        <option value="text">Text or URL</option>
+        <option value="whatsapp">WhatsApp chat</option>
+      </select>
+
+      <div id="text-fields" class="fields">
+        <label for="text-input">Text or URL</label>
+        <input type="text" id="text-input" placeholder="https://example.com" autocomplete="off">
+      </div>
+
+      <div id="whatsapp-fields" class="fields hidden">
+        <label for="wa-number">WhatsApp number with country code</label>
+        <input type="tel" id="wa-number" placeholder="e.g. 14155550123" autocomplete="off">
+        <label for="wa-message">Pre-filled message (optional)</label>
+        <input type="text" id="wa-message" placeholder="Hello! I would like to order..." autocomplete="off">
+      </div>
+
+      <div class="options">
+        <div class="option">
+        <label for="fg-color">QR colour</label>
+        <input type="color" id="fg-color" value="#1b1b3a">
+        </div>
+        <div class="option">
+        <label for="bg-color">Background</label>
+        <input type="color" id="bg-color" value="#ffffff">
+        </div>
+        <div class="option">
+        <label for="size">Size</label>
+        <select id="size">
+          <option value="200">Small</option>
+          <option value="256" selected>Medium</option>
+          <option value="320">Large</option>
+        </select>
+        </div>
+      </div>
+
+      <div class="buttons">
+        <button id="generate-btn">Generate</button>
+        <button id="download-btn" class="secondary" disabled>Download PNG</button>
+      </div>
+
+      <p id="message" class="message"></p>
+      <div id="qr-box" class="qr-box"></div>
+
+      <h2>History</h2>
+      <ul id="history-list" class="history"></ul>
+      <button id="clear-history" class="link-btn">Clear history</button>
+    </section>
+
+    <section id="scan" class="panel">
+      <h2>Scan with your camera</h2>
+      <video id="video" playsinline muted></video>
+      <div class="buttons">
+        <button id="start-cam">Start camera</button>
+        <button id="stop-cam" class="secondary" disabled>Stop camera</button>
+      </div>
+
+      <h2>Or upload a QR code image</h2>
+      <label for="file-input" id="dropzone" class="dropzone">Click to choose an image, or drop it here</label>
+      <input type="file" id="file-input" accept="image/*" class="hidden">
+
+      <p id="scan-message" class="message"></p>
+
+      <div id="result" class="result hidden">
+        <h2>Result</h2>
+        <p id="result-text"></p>
+        <div class="buttons">
+          <button id="copy-btn">Copy</button>
+          <a id="open-link" class="btn secondary hidden" target="_blank" rel="noopener">Open link</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <canvas id="scan-canvas" class="hidden"></canvas>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
